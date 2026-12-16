@@ -288,7 +288,9 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* contato */
 .contato-grade { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: stretch; }
+.contato-grade.so { grid-template-columns: minmax(0, 760px); justify-content: center; }
 .contato-grade dl { margin: 0; display: grid; grid-template-columns: auto 1fr; border-top: 3px solid var(--papel); }
+.contato-grade dd { min-width: 0; overflow-wrap: anywhere; }
 .contato-grade dt, .contato-grade dd { padding: 15px 0; border-bottom: 1px solid var(--linha); margin: 0; }
 .contato-grade dt { font: 500 .7rem/1.6 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--grafite-claro); padding-right: 24px; }
 .contato-grade dd a { text-decoration: none; background: linear-gradient(var(--vermelho), var(--vermelho)) no-repeat left bottom / 100% 1px; transition: background-size var(--t) var(--ease); }

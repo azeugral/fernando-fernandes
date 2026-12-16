@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const ZAP = '5511911618013';
+  const ZAP = '5511927299997';
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const ano = $('#ano');
@@ -133,9 +133,8 @@
       <span class="moldura"><img src="assets/obras/${o.f}-640.webp" alt="${o.t}" loading="lazy" decoding="async" width="640" height="800"></span>
       <span class="leg"><span>${o.t}</span></span></button>`).join('');
     const filtros = $('.filtros');
-    const conta = c => c === 'todos' ? obras.length : obras.filter(o => o.c === c).length;
     filtros.innerHTML = Object.entries(CATS).map(([k, v], i) =>
-      `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${v}<sup>${conta(k)}</sup></button>`).join('');
+      `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${v}</button>`).join('');
     function filtrar(cat) {
       let n = 0;
       $$('.obra', galeria).forEach(b => {
