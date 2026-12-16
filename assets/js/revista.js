@@ -130,8 +130,7 @@
   if (galeria && obras.length) {
     const limite = +galeria.dataset.limite || Infinity;
     galeria.innerHTML = obras.map((o, i) => `<button class="obra" type="button" data-c="${o.c}" data-i="${i}" aria-label="Ampliar: ${o.t}">
-      <span class="moldura"><img src="assets/obras/${o.f}-640.webp" alt="${o.t}" loading="lazy" decoding="async" width="640" height="800"></span>
-      <span class="leg"><span>${o.t}</span></span></button>`).join('');
+      <span class="moldura"><img src="assets/obras/${o.f}-640.webp" alt="${o.t}" loading="lazy" decoding="async" width="640" height="800"></span></button>`).join('');
     const filtros = $('.filtros');
     filtros.innerHTML = Object.entries(CATS).map(([k, v], i) =>
       `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${v}</button>`).join('');
@@ -151,7 +150,7 @@
   }
 
   /* tela cheia */
-  const luz = $('#luz'), luzImg = $('#luz-img'), luzLeg = $('#luz-leg'), luzCont = $('#luz-cont');
+  const luz = $('#luz'), luzImg = $('#luz-img'), luzCont = $('#luz-cont');
   let li = 0, ultimoFoco = null;
   function pintarLuz() {
     const b = visiveis[li]; if (!b) return;
@@ -161,7 +160,6 @@
     const tmp = new Image(); tmp.src = src;
     const mostrar = () => { luzImg.src = src; luzImg.alt = o.t; luzImg.style.opacity = 1; };
     tmp.decode ? tmp.decode().then(mostrar, mostrar) : mostrar();
-    luzLeg.textContent = o.t;
     luzCont.textContent = `${li + 1} / ${visiveis.length}`;
   }
   function abrirLuz(i) {
